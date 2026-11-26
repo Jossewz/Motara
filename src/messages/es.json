@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "name": "ComparaBike",
+    "tagline": "Comparador inteligente de motos por país, moneda, estatura y necesidad"
+  },
+  "onboarding": {
+    "title": "Encuentra o analiza cualquier moto según tu estatura y país",
+    "subtitle": "Elige tu país y moneda, ajusta tu altura y uso principal, o pega el link de cualquier ficha técnica que no veas en el catálogo.",
+    "step1": "1. Configura tu país, estatura y uso",
+    "step2": "2. Filtra por presupuesto real puesto en calle",
+    "step3": "3. ¿No está tu moto? Pega el link y la analizamos al instante"
+  },
+  "urlAnalyzer": {
+    "placeholder": "Pega aquí el link de una moto (ej. concesionario oficial o ficha técnica)...",
+    "button": "Analizar link"
+  },
+  "countries": {
+    "CO": "Colombia",
+    "MX": "México",
+    "PE": "Perú",
+    "CL": "Chile"
+  },
+  "uses": {
+    "city": "Ciudad diaria",
+    "work": "Trabajo / Mensajería",
+    "highway": "Carretera / Viajes",
+    "adventure": "Mixto / Aventura",
+    "first_bike": "Primera moto"
+  }
+}

@@ -1,1 +1,27 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Env & local
+.env
+.env*.local
 .vercel
+
+# Logs & debug
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python (services/catalog-sync)
+__pycache__/
+*.py[cod]
+.venv/
+venv/

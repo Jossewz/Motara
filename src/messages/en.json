@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "name": "ComparaBike",
+    "tagline": "Smart motorcycle comparator by country, currency, rider height, and riding needs"
+  },
+  "onboarding": {
+    "title": "Find or analyze any motorcycle for your height and country",
+    "subtitle": "Pick your country and currency, set your height and riding goal, or paste any motorcycle spec page URL to convert and evaluate it instantly.",
+    "step1": "1. Set your country, height & riding need",
+    "step2": "2. Filter by real on-road local price",
+    "step3": "3. Missing a bike? Paste its URL and we extract it live"
+  },
+  "urlAnalyzer": {
+    "placeholder": "Paste a motorcycle URL here (official dealer or spec sheet)...",
+    "button": "Analyze URL"
+  },
+  "countries": {
+    "CO": "Colombia",
+    "MX": "Mexico",
+    "PE": "Peru",
+    "CL": "Chile"
+  },
+  "uses": {
+    "city": "Daily city",
+    "work": "Work / Delivery",
+    "highway": "Highway / Touring",
+    "adventure": "Dual / Adventure",
+    "first_bike": "First bike"
+  }
+}

@@ -1,5 +1,4 @@
 {
-  "cleanUrls": true,
   "headers": [
     {
       "source": "/images/(.*)",
@@ -12,4 +11,3 @@
     }
   ]
 }
-

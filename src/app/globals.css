@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm Alabaster Editorial UI Tokens (migrados de v1) */
+  --bg-main: #f3f1ec;
+  --bg-card: #faf9f5;
+  --bg-card-elevated: #fcfbf9;
+  --bg-subtle: #eae7df;
+  --border: #dcd8ce;
+  --border-light: #e8e4dc;
+
+  --text-main: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #6b665e;
+
+  --accent-orange: #ea580c;
+  --accent-orange-light: #ffedd5;
+  --accent-emerald: #059669;
+  --accent-teal: #0d9488;
+  --accent-amber: #d97706;
+  --accent-rose: #e11d48;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
