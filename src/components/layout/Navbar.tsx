@@ -106,9 +106,6 @@ export function Navbar({
               <span className="truncate text-base font-black tracking-tight text-[var(--text-main)] sm:text-lg">
                 {t("brand.name")}
               </span>
-              <span className="rounded-md bg-[var(--accent-orange-light)] px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[var(--accent-orange)]">
-                v2
-              </span>
             </div>
             <p className="hidden truncate text-[11px] font-medium text-[var(--text-muted)] lg:block">
               {t("brand.tagline")}

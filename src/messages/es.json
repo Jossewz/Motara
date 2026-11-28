@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "ComparaBike",
+    "name": "ComparaMoto",
     "tagline": "Comparador inteligente de motos por país, moneda, estatura y necesidad"
   },
   "nav": {
@@ -13,7 +13,7 @@
     "loginSoon": "Cuenta (pronto)"
   },
   "welcome": {
-    "badge": "Bienvenido a ComparaBike v2",
+    "badge": "Bienvenido a ComparaMoto",
     "title": "Encuentra la moto ideal para tu estatura y presupuesto real",
     "subtitle": "Calculamos al instante el precio total puesto en calle según tu país, evaluamos cómo apoyas los pies y te dejamos analizar cualquier link.",
     "step1Title": "1. Tu país, estatura y uso",
@@ -60,9 +60,7 @@
     "placeholder": "https://ejemplo.com/motos/ficha-tecnica...",
     "button": "Analizar link",
     "analyzing": "Analizando página...",
-    "providerGemini": "Gemini Flash",
-    "providerGroq": "Groq",
-    "providerCached": "Desde caché",
+    "readyBadge": "Ficha lista",
     "sourcePrice": "Precio origen",
     "convertedPrice": "Equivalente local",
     "noPriceDetected": "No se detectó precio en la página",
@@ -93,7 +91,6 @@
   },
   "catalog": {
     "resultsCount": "{count} motos disponibles",
-    "urlAddedBadge": "Agregada por URL",
     "matchLabel": "Match",
     "seatLabel": "Asiento",
     "seatUnknown": "Sin dato",

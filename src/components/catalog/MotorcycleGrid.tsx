@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Fuel, Link2, ShieldCheck } from "lucide-react";
+import { Fuel, ShieldCheck } from "lucide-react";
 import type { EnrichedMotorcycle } from "@/core/catalog/types";
 import type { CountryProfile } from "@/core/countries/types";
 import { formatFuelEfficiency, formatMoney } from "@/core/currency/converter";
@@ -108,18 +108,12 @@ export function MotorcycleGrid({
                   <span className="rounded-full bg-zinc-900/85 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
                     {moto.brand}
                   </span>
-                  <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-zinc-700">
+                  <span className="max-w-[140px] truncate rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-zinc-700">
                     {moto.categoryLabel}
                   </span>
                 </div>
 
                 <div className="absolute right-3 top-3 flex items-center gap-1">
-                  {moto.sourceType === "url_submission" && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
-                      <Link2 className="h-2.5 w-2.5" />
-                      {t("catalog.urlAddedBadge")}
-                    </span>
-                  )}
                   <span className="rounded-full bg-[var(--accent-orange)] px-2.5 py-0.5 text-[10.5px] font-black text-white shadow-xs">
                     {t("catalog.matchLabel")} {moto.recommendation.totalPercent}%
                   </span>

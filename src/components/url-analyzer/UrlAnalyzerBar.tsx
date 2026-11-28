@@ -203,11 +203,7 @@ export function UrlAnalyzerBar({ profile, onIntegrateBike }: UrlAnalyzerBarProps
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emerald-bg)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--emerald)]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  {result.cached
-                    ? t("urlAnalyzer.providerCached")
-                    : result.providerUsed === "groq"
-                    ? t("urlAnalyzer.providerGroq")
-                    : t("urlAnalyzer.providerGemini")}
+                  {t("urlAnalyzer.readyBadge")}
                 </span>
                 <span className="rounded-full bg-[var(--accent-orange-light)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--accent-orange)]">
                   {t("catalog.matchLabel")} {result.recommendation.totalPercent}%

@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "ComparaBike",
+    "name": "ComparaMoto",
     "tagline": "Smart motorcycle comparator by country, currency, rider height, and riding needs"
   },
   "nav": {
@@ -13,7 +13,7 @@
     "loginSoon": "Account (soon)"
   },
   "welcome": {
-    "badge": "Welcome to ComparaBike v2",
+    "badge": "Welcome to ComparaMoto",
     "title": "Find the right motorcycle for your height and real budget",
     "subtitle": "We estimate total on-road costs for your country, evaluate foot reach for your height, and let you analyze any bike link.",
     "step1Title": "1. Your country, height & need",
@@ -60,9 +60,7 @@
     "placeholder": "https://example.com/motorcycles/spec-sheet...",
     "button": "Analyze link",
     "analyzing": "Analyzing page...",
-    "providerGemini": "Gemini Flash",
-    "providerGroq": "Groq",
-    "providerCached": "Cached",
+    "readyBadge": "Specs ready",
     "sourcePrice": "Source price",
     "convertedPrice": "Local equivalent",
     "noPriceDetected": "No price found on page",
@@ -93,7 +91,6 @@
   },
   "catalog": {
     "resultsCount": "{count} motorcycles available",
-    "urlAddedBadge": "Added via URL",
     "matchLabel": "Match",
     "seatLabel": "Seat",
     "seatUnknown": "N/A",

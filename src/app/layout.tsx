@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ComparaBike — Comparador inteligente de motocicletas",
+  title: "ComparaMoto — Comparador inteligente de motocicletas",
   description:
     "Compara motos con costos reales puestos en calle, ergonomía dinámica para tu estatura y análisis automático de cualquier link.",
 };
