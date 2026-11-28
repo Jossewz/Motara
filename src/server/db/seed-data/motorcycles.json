@@ -884,5 +884,95 @@
       "Asiento a 808 mm algo más alto frente a modelos utilitarios de 100-125 cc.",
       "Diseño puramente funcional sin instrumentación digital."
     ]
+  },
+  {
+    "slug": "suzuki-burgman-125",
+    "brand": "Suzuki",
+    "model": "Burgman Street 125",
+    "category": "scooter",
+    "categoryLabel": "Scooter / Urbana",
+    "displacementCc": 124.3,
+    "seatHeightMm": 780,
+    "weightKg": 108,
+    "powerHp": 8.6,
+    "torqueNm": 10.0,
+    "brakes": "Disco Delantero + Tambor Trasero (CBS)",
+    "hasAbs": false,
+    "hasCbs": true,
+    "fuelSupply": "Inyección Electrónica (FI)",
+    "cooling": "Aire",
+    "tankCapacityLiters": 5.6,
+    "fuelEfficiencyKmL": 44.0,
+    "pros": [
+      "Transmisión automática CVT y peso ligero (108 kg) muy fáciles de gobernar en ciudad.",
+      "Inyección electrónica con consumo muy bajo y encendido suave en frío.",
+      "Amplio espacio bajo el asiento, guantera frontal y piso plano cómodo para el uso diario.",
+      "Frenado combinado CBS con disco delantero para detenciones estables."
+    ],
+    "cons": [
+      "Ruedas de diámetro pequeño (12\" adelante / 10\" atrás) más sensibles a baches profundos.",
+      "Tanque de 5.6 litros pensado principalmente para recorridos urbanos.",
+      "Sin sistema de frenos ABS."
+    ]
+  },
+  {
+    "slug": "yamaha-fzs-v4",
+    "brand": "Yamaha",
+    "model": "FZ-S 4.0 FI ABS",
+    "category": "sport_naked",
+    "categoryLabel": "Naked / Urbana",
+    "displacementCc": 149,
+    "seatHeightMm": 790,
+    "weightKg": 136,
+    "powerHp": 12.2,
+    "torqueNm": 13.3,
+    "brakes": "Doble Disco con ABS Delantero",
+    "hasAbs": true,
+    "hasCbs": false,
+    "fuelSupply": "Inyección Electrónica (FI)",
+    "cooling": "Aire",
+    "tankCapacityLiters": 13.0,
+    "fuelEfficiencyKmL": 40.0,
+    "pros": [
+      "Freno de disco en ambas ruedas con ABS delantero de serie y control de tracción.",
+      "Inyección electrónica Yamaha con excelente suavidad de marcha y consumo muy eficiente.",
+      "Iluminación Full LED y tablero digital con conectividad.",
+      "Tanque de 13 litros que brinda gran autonomía para ciudad y carretera."
+    ],
+    "cons": [
+      "Potencia moderada (12.2 HP) frente a rivales deportivas de 150-160 cc.",
+      "Peso de 136 kg y altura de 790 mm algo más exigentes que una 125 cc básica.",
+      "Velocidad punta contenida para autopistas rápidas."
+    ]
+  },
+  {
+    "slug": "bajaj-pulsar-ns125",
+    "brand": "Bajaj",
+    "model": "Pulsar NS125",
+    "category": "sport_naked",
+    "categoryLabel": "Naked / Deportiva",
+    "displacementCc": 124.4,
+    "seatHeightMm": 805,
+    "weightKg": 144,
+    "powerHp": 11.8,
+    "torqueNm": 11.0,
+    "brakes": "Disco Delantero + Tambor Trasero (CBS)",
+    "hasAbs": false,
+    "hasCbs": true,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 12.0,
+    "fuelEfficiencyKmL": 42.0,
+    "pros": [
+      "Chasis perimetral robusto y suspensión trasera monoamortiguador Nitrox que aportan aplomo en curva.",
+      "Buen desempeño dentro del segmento 125 cc con 11.8 HP y caja de 5 velocidades.",
+      "Tanque de 12 litros y consumo contenido para uso diario.",
+      "Frenado combinado CBS con disco delantero."
+    ],
+    "cons": [
+      "Peso elevado para su cilindrada (144 kg) y asiento a 805 mm.",
+      "Freno trasero de tambor y ausencia de sistema ABS.",
+      "Alimentación por carburador en versión estándar."
+    ]
   }
 ]

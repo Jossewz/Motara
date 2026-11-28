@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "suzuki-gixxer-150-abs",
+    "basePrice": 2899900,
+    "currency": "CLP",
+    "officialUrl": "https://www.suzukimotos.cl/"
+  },
+  {
+    "slug": "honda-navi-110",
+    "basePrice": 1549000,
+    "currency": "CLP",
+    "officialUrl": "https://motos.honda.cl/modelos/navi/"
+  },
+  {
+    "slug": "honda-cbf-125",
+    "basePrice": 1599000,
+    "currency": "CLP",
+    "officialUrl": "https://motos.honda.cl/"
+  },
+  {
+    "slug": "honda-xr-150l",
+    "basePrice": 2099000,
+    "currency": "CLP",
+    "officialUrl": "https://motos.honda.cl/modelos/xr150l/"
+  },
+  {
+    "slug": "yamaha-xtz-125",
+    "basePrice": 1990000,
+    "currency": "CLP",
+    "officialUrl": "https://www.yamahamotos.cl/"
+  },
+  {
+    "slug": "tvs-raider-125",
+    "basePrice": 1690000,
+    "currency": "CLP",
+    "officialUrl": "https://www.tvsmotor.com/"
+  },
+  {
+    "slug": "suzuki-burgman-125",
+    "basePrice": 2299900,
+    "currency": "CLP",
+    "officialUrl": "https://www.suzukimotos.cl/"
+  },
+  {
+    "slug": "yamaha-fzs-v4",
+    "basePrice": 2690000,
+    "currency": "CLP",
+    "officialUrl": "https://www.yamahamotos.cl/"
+  },
+  {
+    "slug": "bajaj-pulsar-ns125",
+    "basePrice": 1699000,
+    "currency": "CLP",
+    "officialUrl": "https://www.bajajauto.com/"
+  }
+]
