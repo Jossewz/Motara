@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CatalogMotorcycle, EnrichedMotorcycle } from "@/core/catalog/types";
 import { getCountryProfile } from "@/core/countries/registry";
+import { convertCurrency } from "@/core/currency/converter";
 import { evaluateErgonomics } from "@/core/ergonomics/calculator";
 import { calculateRecommendationScore } from "@/core/recommendation/scorer";
 import {
@@ -210,8 +211,14 @@ export function ComparaBikeApp({
         experienceLevel: profile.experienceLevel,
       });
 
+      const basePriceLocal = convertCurrency(
+        moto.listing.basePrice,
+        moto.listing.currency,
+        countryProfile.defaultCurrency
+      );
+
       const costs = countryProfile.calculateOnRoadCosts({
-        basePriceLocal: moto.listing.basePrice,
+        basePriceLocal,
         displacementCc: moto.displacementCc,
         fuelEfficiencyKmL: moto.fuelEfficiencyKmL ?? 32,
         monthlyKm: profile.monthlyKm,

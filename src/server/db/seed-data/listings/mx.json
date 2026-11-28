@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "suzuki-gn-125",
+    "basePrice": 32300,
+    "currency": "MXN",
+    "officialUrl": "https://motos.suzuki.com.mx/modelos/urbanas/gn125f"
+  },
+  {
+    "slug": "suzuki-gixxer-150-abs",
+    "basePrice": 51300,
+    "currency": "MXN",
+    "officialUrl": "https://motos.suzuki.com.mx/modelos/ciudad/gixxer-150"
+  },
+  {
+    "slug": "honda-cbf-125",
+    "basePrice": 35490,
+    "currency": "MXN",
+    "officialUrl": "https://www.honda.mx/motos/cbf-125-twister"
+  },
+  {
+    "slug": "hero-hunk-160r",
+    "basePrice": 44999,
+    "currency": "MXN",
+    "officialUrl": "https://heromotos.mx/"
+  },
+  {
+    "slug": "honda-navi-110",
+    "basePrice": 29990,
+    "currency": "MXN",
+    "officialUrl": "https://www.honda.mx/motos/navi"
+  },
+  {
+    "slug": "honda-xr-150l",
+    "basePrice": 43990,
+    "currency": "MXN",
+    "officialUrl": "https://www.honda.mx/motos/xr-150l"
+  },
+  {
+    "slug": "yamaha-xtz-125",
+    "basePrice": 48999,
+    "currency": "MXN",
+    "officialUrl": "https://www.yamaha-motor.com.mx/xtz125.php"
+  },
+  {
+    "slug": "italika-ft125",
+    "basePrice": 16499,
+    "currency": "MXN",
+    "officialUrl": "https://www.italika.mx/modelos/trabajo/ft125-ts/"
+  },
+  {
+    "slug": "italika-150z",
+    "basePrice": 29999,
+    "currency": "MXN",
+    "officialUrl": "https://www.italika.mx/modelos/linea-z/150z/"
+  },
+  {
+    "slug": "italika-dm150",
+    "basePrice": 25999,
+    "currency": "MXN",
+    "officialUrl": "https://www.italika.mx/modelos/doble-proposito/dm150/"
+  }
+]

@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import type { CatalogMotorcycle } from "@/core/catalog/types";
 import { getCountryProfile } from "@/core/countries/registry";
+import { convertCurrency } from "@/core/currency/converter";
 import {
   CountryCodeSchema,
   CurrencyCodeSchema,
@@ -75,8 +76,14 @@ export async function GET(req: NextRequest) {
       experienceLevel: experience,
     });
 
+    const basePriceLocal = convertCurrency(
+      moto.listing.basePrice,
+      moto.listing.currency,
+      profile.defaultCurrency
+    );
+
     const costs = profile.calculateOnRoadCosts({
-      basePriceLocal: moto.listing.basePrice,
+      basePriceLocal,
       displacementCc: moto.displacementCc,
       fuelEfficiencyKmL: moto.fuelEfficiencyKmL ?? 32,
       monthlyKm: Number.isFinite(monthlyKm) ? monthlyKm : 900,

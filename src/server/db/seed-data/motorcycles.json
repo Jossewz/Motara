@@ -672,5 +672,187 @@
       "Potencia conservadora (9.9 HP) enfocada en durabilidad más que en velocidad punta.",
       "Repuestos originales más costosos frente a marcas utilitarias de entrada."
     ]
+  },
+  {
+    "slug": "honda-navi-110",
+    "brand": "Honda",
+    "model": "NAVI 110",
+    "category": "scooter",
+    "categoryLabel": "Scooter / Urbana",
+    "displacementCc": 109.2,
+    "seatHeightMm": 765,
+    "weightKg": 101,
+    "powerHp": 7.8,
+    "torqueNm": 8.9,
+    "brakes": "Tambor Delantero y Trasero con CBS",
+    "hasAbs": false,
+    "hasCbs": true,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 3.5,
+    "fuelEfficiencyKmL": 45.0,
+    "imageUrl": "/images/motos/honda-navi-110.png",
+    "pros": [
+      "Asiento bajo (765 mm) y peso ultraligero (101 kg) muy fáciles de controlar desde el primer día.",
+      "Transmisión automática V-Matic sin embrague, ideal para tráfico urbano denso.",
+      "Frenado combinado CBS de serie y compartimento central integrado bajo el falso tanque.",
+      "Consumo muy bajo con mecánica Honda sencilla y económica de mantener."
+    ],
+    "cons": [
+      "Tanque pequeño de 3.5 litros que exige recargas más frecuentes en recorridos largos.",
+      "Frenos de tambor mecánicos en ambas ruedas.",
+      "Ruedas pequeñas y potencia justa (7.8 HP), pensada exclusivamente para ciudad."
+    ]
+  },
+  {
+    "slug": "honda-xr-150l",
+    "brand": "Honda",
+    "model": "XR 150L",
+    "category": "enduro_dual",
+    "categoryLabel": "Doble Propósito",
+    "displacementCc": 149.2,
+    "seatHeightMm": 825,
+    "weightKg": 129,
+    "powerHp": 12.1,
+    "torqueNm": 12.5,
+    "brakes": "Disco Delantero + Tambor Trasero",
+    "hasAbs": false,
+    "hasCbs": false,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 12.0,
+    "fuelEfficiencyKmL": 36.0,
+    "imageUrl": "/images/motos/honda-xr-150l.png",
+    "pros": [
+      "Suspensiones de largo recorrido y despeje al suelo generoso para calles en mal estado y terracería.",
+      "Motor monocilíndrico Honda robusto de 149.2 cc con buen torque en bajas revoluciones (12.5 Nm).",
+      "Tanque de 12 litros que ofrece excelente autonomía para salidas mixtas.",
+      "Chasis ágil y peso contenido (129 kg) dentro del segmento doble propósito."
+    ],
+    "cons": [
+      "Asiento alto (825 mm) que puede exigir técnica al detenerse según la entrepierna.",
+      "Sin sistema de frenos ABS ni inyección electrónica.",
+      "Tablero analógico básico sin indicador de marcha ni nivel de combustible."
+    ]
+  },
+  {
+    "slug": "yamaha-xtz-125",
+    "brand": "Yamaha",
+    "model": "XTZ 125 E",
+    "category": "enduro_dual",
+    "categoryLabel": "Doble Propósito",
+    "displacementCc": 124,
+    "seatHeightMm": 840,
+    "weightKg": 118,
+    "powerHp": 10.0,
+    "torqueNm": 9.9,
+    "brakes": "Disco Delantero + Tambor Trasero",
+    "hasAbs": false,
+    "hasCbs": false,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 11.0,
+    "fuelEfficiencyKmL": 38.0,
+    "pros": [
+      "Peso ligero (118 kg) combinado con suspensión trasera Monocross de gran absorción.",
+      "Doble sistema de arranque (eléctrico y de pedal) útil en rutas alejadas.",
+      "Motor 124 cc confiable con bajo consumo y excelente durabilidad.",
+      "Alto valor de reventa y buena calidad de acabados Yamaha."
+    ],
+    "cons": [
+      "Altura de asiento elevada (840 mm) orientada a uso off-road.",
+      "Potencia justa (10 HP) para tramos rápidos de autopista.",
+      "Alimentación por carburador y sin freno ABS."
+    ]
+  },
+  {
+    "slug": "italika-ft125",
+    "brand": "Italika",
+    "model": "FT125 TS",
+    "category": "street",
+    "categoryLabel": "Trabajo / Urbana",
+    "displacementCc": 124,
+    "seatHeightMm": 750,
+    "weightKg": 98,
+    "powerHp": 10.7,
+    "torqueNm": 9.5,
+    "brakes": "Tambor Delantero y Trasero",
+    "hasAbs": false,
+    "hasCbs": false,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 12.5,
+    "fuelEfficiencyKmL": 38.0,
+    "pros": [
+      "Asiento bajo (750 mm) y peso muy contenido (98 kg) que facilitan cualquier maniobra urbana.",
+      "Tanque de 12.5 litros combinado con consumo muy bajo para jornadas largas de trabajo.",
+      "Parrilla trasera de carga integrada y mecánica tradicional fácil de reparar.",
+      "Amplia disponibilidad de refacciones económicas."
+    ],
+    "cons": [
+      "Frenos de tambor mecánicos en ambas ruedas sin asistencia ABS ni CBS.",
+      "Vibraciones perceptibles a revoluciones altas.",
+      "Acabados y tornillería sencillos que requieren revisión periódica."
+    ]
+  },
+  {
+    "slug": "italika-150z",
+    "brand": "Italika",
+    "model": "150Z",
+    "category": "sport_naked",
+    "categoryLabel": "Urbana / Deportiva",
+    "displacementCc": 150.6,
+    "seatHeightMm": 770,
+    "weightKg": 118,
+    "powerHp": 14.0,
+    "torqueNm": 14.0,
+    "brakes": "Disco Delantero + Tambor Trasero",
+    "hasAbs": false,
+    "hasCbs": false,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 14.0,
+    "fuelEfficiencyKmL": 32.0,
+    "pros": [
+      "Asiento accesible (770 mm) dentro del segmento sport naked de 150 cc.",
+      "Buen empuje urbano con 14 HP y 14 Nm de torque a un peso ligero (118 kg).",
+      "Depósito amplio de 14 litros que ofrece gran autonomía entre recargas.",
+      "Estética deportiva moderna con tablero digital."
+    ],
+    "cons": [
+      "Freno trasero de tambor y ausencia de sistema ABS.",
+      "Alimentación por carburador tradicional.",
+      "Consumo algo mayor que modelos utilitarios de 125 cc."
+    ]
+  },
+  {
+    "slug": "italika-dm150",
+    "brand": "Italika",
+    "model": "DM150",
+    "category": "enduro_dual",
+    "categoryLabel": "Doble Propósito",
+    "displacementCc": 149,
+    "seatHeightMm": 825,
+    "weightKg": 119,
+    "powerHp": 13.0,
+    "torqueNm": 11.4,
+    "brakes": "Disco Delantero + Tambor Trasero",
+    "hasAbs": false,
+    "hasCbs": false,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 11.0,
+    "fuelEfficiencyKmL": 30.0,
+    "pros": [
+      "Suspensión de largo recorrido pensada para calles irregulares, topes y caminos de tierra.",
+      "Peso ligero (119 kg) frente a otras doble propósito de 150 cc.",
+      "Motor de 13 HP con arranque eléctrico y de pedal.",
+      "Mantenimiento sencillo y refacciones económicas."
+    ],
+    "cons": [
+      "Asiento alto (825 mm) que requiere mayor alcance al suelo.",
+      "Sin frenos ABS ni inyección electrónica.",
+      "Vibraciones notorias en carretera por encima de 80 km/h."
+    ]
   }
 ]
