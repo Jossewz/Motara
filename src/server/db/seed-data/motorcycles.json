@@ -753,6 +753,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 11.0,
     "fuelEfficiencyKmL": 38.0,
+    "imageUrl": "/images/motos/yamaha-xtz-125.png",
     "pros": [
       "Peso ligero (118 kg) combinado con suspensión trasera Monocross de gran absorción.",
       "Doble sistema de arranque (eléctrico y de pedal) útil en rutas alejadas.",
@@ -783,6 +784,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 12.5,
     "fuelEfficiencyKmL": 38.0,
+    "imageUrl": "/images/motos/italika-ft125.jpg",
     "pros": [
       "Asiento bajo (750 mm) y peso muy contenido (98 kg) que facilitan cualquier maniobra urbana.",
       "Tanque de 12.5 litros combinado con consumo muy bajo para jornadas largas de trabajo.",
@@ -813,6 +815,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 14.0,
     "fuelEfficiencyKmL": 32.0,
+    "imageUrl": "/images/motos/italika-150z.jpg",
     "pros": [
       "Asiento accesible (770 mm) dentro del segmento sport naked de 150 cc.",
       "Buen empuje urbano con 14 HP y 14 Nm de torque a un peso ligero (118 kg).",
@@ -843,6 +846,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 11.0,
     "fuelEfficiencyKmL": 30.0,
+    "imageUrl": "/images/motos/italika-dm150.jpg",
     "pros": [
       "Suspensión de largo recorrido pensada para calles irregulares, topes y caminos de tierra.",
       "Peso ligero (119 kg) frente a otras doble propósito de 150 cc.",
@@ -873,6 +877,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 11.0,
     "fuelEfficiencyKmL": 40.0,
+    "imageUrl": "/images/motos/bajaj-boxer-150x.webp",
     "pros": [
       "Motor de 144.8 cc con buen torque en bajas (12.26 Nm) para cargar peso o subir pendientes.",
       "Suspensión trasera SNS y guardabarros alto pensados para calles irregulares y trabajo exigente.",
@@ -903,6 +908,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 5.6,
     "fuelEfficiencyKmL": 44.0,
+    "imageUrl": "/images/motos/suzuki-burgman-125.jpg",
     "pros": [
       "Transmisión automática CVT y peso ligero (108 kg) muy fáciles de gobernar en ciudad.",
       "Inyección electrónica con consumo muy bajo y encendido suave en frío.",
@@ -933,6 +939,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 13.0,
     "fuelEfficiencyKmL": 40.0,
+    "imageUrl": "/images/motos/yamaha-fzs-v4.png",
     "pros": [
       "Freno de disco en ambas ruedas con ABS delantero de serie y control de tracción.",
       "Inyección electrónica Yamaha con excelente suavidad de marcha y consumo muy eficiente.",
@@ -963,6 +970,7 @@
     "cooling": "Aire",
     "tankCapacityLiters": 12.0,
     "fuelEfficiencyKmL": 42.0,
+    "imageUrl": "/images/motos/bajaj-pulsar-ns125.webp",
     "pros": [
       "Chasis perimetral robusto y suspensión trasera monoamortiguador Nitrox que aportan aplomo en curva.",
       "Buen desempeño dentro del segmento 125 cc con 11.8 HP y caja de 5 velocidades.",
