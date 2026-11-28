@@ -31,6 +31,13 @@ interface UrlAnalyzeResponse {
   recommendation: RecommendationScore;
 }
 
+interface EditableDraft {
+  basePrice: string;
+  seatHeightMm: string;
+  weightKg: string;
+  fuelEfficiencyKmL: string;
+}
+
 interface UrlAnalyzerBarProps {
   profile: RiderProfile;
   onIntegrateBike: (bike: CatalogMotorcycle, alsoCompare: boolean) => void;
@@ -40,8 +47,15 @@ export function UrlAnalyzerBar({ profile, onIntegrateBike }: UrlAnalyzerBarProps
   const t = useTranslations();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<UrlAnalyzeResponse | null>(null);
+  const [draft, setDraft] = useState<EditableDraft>({
+    basePrice: "",
+    seatHeightMm: "",
+    weightKg: "",
+    fuelEfficiencyKmL: "",
+  });
 
   const countryProfile = getCountryProfile(profile.country);
 
@@ -79,7 +93,24 @@ export function UrlAnalyzerBar({ profile, onIntegrateBike }: UrlAnalyzerBarProps
         return;
       }
 
-      setResult(payload as UrlAnalyzeResponse);
+      const typed = payload as UrlAnalyzeResponse;
+      const initialPrice =
+        typed.conversion.convertedBasePrice ?? typed.extraction.rawPrice ?? null;
+
+      setDraft({
+        basePrice: initialPrice !== null && initialPrice > 0 ? String(Math.round(initialPrice)) : "",
+        seatHeightMm:
+          typed.extraction.seatHeightMm !== null
+            ? String(typed.extraction.seatHeightMm)
+            : "",
+        weightKg:
+          typed.extraction.weightKg !== null ? String(typed.extraction.weightKg) : "",
+        fuelEfficiencyKmL:
+          typed.extraction.fuelEfficiencyKmL !== null
+            ? String(typed.extraction.fuelEfficiencyKmL)
+            : "",
+      });
+      setResult(typed);
     } catch {
       setError("No pudimos conectar con el servidor para analizar la URL.");
     } finally {
@@ -87,56 +118,82 @@ export function UrlAnalyzerBar({ profile, onIntegrateBike }: UrlAnalyzerBarProps
     }
   }
 
-  function buildCatalogBike(res: UrlAnalyzeResponse): CatalogMotorcycle {
-    const ext = res.extraction;
-    const basePrice = res.conversion.convertedBasePrice ?? ext.rawPrice ?? 0;
+  function parseOptionalNumber(raw: string): number | null {
+    const num = Number(raw.trim());
+    return raw.trim() !== "" && Number.isFinite(num) && num > 0 ? num : null;
+  }
+
+  async function handleSave(alsoCompare: boolean) {
+    if (!result) return;
+
+    const basePriceNum = Math.round(Number(draft.basePrice.trim()));
+    if (!Number.isFinite(basePriceNum) || basePriceNum <= 0) {
+      setError(t("urlAnalyzer.priceRequired"));
+      return;
+    }
+
+    const ext = result.extraction;
     const slugBase = `${ext.brand}-${ext.model}`
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
 
-    return {
-      id: `url-${slugBase}-${Date.now()}`,
-      slug: `${slugBase}-url`,
-      brand: ext.brand,
-      model: ext.model,
-      category: ext.category,
-      categoryLabel: ext.categoryLabel,
-      displacementCc: ext.displacementCc,
-      seatHeightMm: ext.seatHeightMm,
-      weightKg: ext.weightKg,
-      powerHp: ext.powerHp,
-      torqueNm: ext.torqueNm,
-      brakes: ext.brakes,
-      hasAbs: ext.hasAbs,
-      hasCbs: ext.hasCbs,
-      fuelSupply: ext.fuelSupply ?? undefined,
-      cooling: ext.cooling ?? undefined,
-      tankCapacityLiters: ext.tankCapacityLiters,
-      fuelEfficiencyKmL: ext.fuelEfficiencyKmL,
-      imageUrl: ext.imageUrl ?? undefined,
-      pros: ext.pros,
-      cons: ext.cons,
-      sourceType: "url_submission",
-      sourcePrice: res.conversion.sourcePrice,
-      sourceCurrency: res.conversion.sourceCurrency,
-      missingFields: ext.missingFields,
-      providerUsed: res.providerUsed,
-      listing: {
-        countryCode: profile.country,
-        basePrice,
-        currency: res.conversion.localCurrency,
-        officialUrl: res.normalizedUrl,
-        isAvailable: true,
-      },
-    };
-  }
+    const seatHeightMm = parseOptionalNumber(draft.seatHeightMm);
+    const weightKg = parseOptionalNumber(draft.weightKg);
+    const fuelEfficiencyKmL = parseOptionalNumber(draft.fuelEfficiencyKmL);
 
-  function handleAdd(alsoCompare: boolean) {
-    if (!result) return;
-    onIntegrateBike(buildCatalogBike(result), alsoCompare);
-    setResult(null);
-    setUrl("");
+    setSaving(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/motorcycles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          specs: {
+            slug: slugBase,
+            brand: ext.brand,
+            model: ext.model,
+            category: ext.category,
+            categoryLabel: ext.categoryLabel,
+            displacementCc: ext.displacementCc,
+            seatHeightMm: seatHeightMm !== null ? Math.round(seatHeightMm) : null,
+            weightKg,
+            powerHp: ext.powerHp,
+            torqueNm: ext.torqueNm,
+            brakes: ext.brakes,
+            hasAbs: ext.hasAbs,
+            hasCbs: ext.hasCbs,
+            fuelSupply: ext.fuelSupply ?? undefined,
+            cooling: ext.cooling ?? undefined,
+            tankCapacityLiters: ext.tankCapacityLiters,
+            fuelEfficiencyKmL,
+            imageUrl: ext.imageUrl ?? undefined,
+            pros: ext.pros,
+            cons: ext.cons,
+          },
+          country: profile.country,
+          basePrice: basePriceNum,
+          currency: result.conversion.localCurrency,
+          officialUrl: result.normalizedUrl,
+          normalizedUrl: result.normalizedUrl,
+        }),
+      });
+
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload?.error || "Error al guardar la motocicleta.");
+        return;
+      }
+
+      onIntegrateBike(payload.item as CatalogMotorcycle, alsoCompare);
+      setResult(null);
+      setUrl("");
+    } catch {
+      setError("No pudimos guardar la motocicleta en PostgreSQL.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -169,7 +226,7 @@ export function UrlAnalyzerBar({ profile, onIntegrateBike }: UrlAnalyzerBarProps
           </div>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || saving}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent-orange)] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[var(--accent-orange-hover)] disabled:opacity-60 sm:text-sm"
           >
             {loading ? (
@@ -256,23 +313,117 @@ export function UrlAnalyzerBar({ profile, onIntegrateBike }: UrlAnalyzerBarProps
             </p>
           )}
 
+          {/* Edición rápida previa a guardar en PostgreSQL */}
+          <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-3">
+            <p className="mb-2 text-[11px] font-bold text-[var(--text-secondary)]">
+              {t("urlAnalyzer.editFieldsHint")}
+            </p>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              <label className="block space-y-1 text-[11px] font-bold text-[var(--text-muted)]">
+                <span>
+                  {t("urlAnalyzer.fieldBasePrice", {
+                    currency: result.conversion.localCurrency,
+                  })}
+                </span>
+                <input
+                  type="number"
+                  min={1}
+                  value={draft.basePrice}
+                  onChange={(e) =>
+                    setDraft((prev) => ({ ...prev, basePrice: e.target.value }))
+                  }
+                  className={`w-full rounded-lg border bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-main)] outline-none focus:border-[var(--accent-orange)] ${
+                    !draft.basePrice
+                      ? "border-[var(--amber)]"
+                      : "border-[var(--border)]"
+                  }`}
+                />
+              </label>
+
+              <label className="block space-y-1 text-[11px] font-bold text-[var(--text-muted)]">
+                <span>{t("urlAnalyzer.fieldSeatMm")}</span>
+                <input
+                  type="number"
+                  min={550}
+                  max={1000}
+                  value={draft.seatHeightMm}
+                  onChange={(e) =>
+                    setDraft((prev) => ({ ...prev, seatHeightMm: e.target.value }))
+                  }
+                  className={`w-full rounded-lg border bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-main)] outline-none focus:border-[var(--accent-orange)] ${
+                    !draft.seatHeightMm
+                      ? "border-[var(--amber)]"
+                      : "border-[var(--border)]"
+                  }`}
+                />
+              </label>
+
+              <label className="block space-y-1 text-[11px] font-bold text-[var(--text-muted)]">
+                <span>{t("urlAnalyzer.fieldWeightKg")}</span>
+                <input
+                  type="number"
+                  min={60}
+                  max={450}
+                  step="0.1"
+                  value={draft.weightKg}
+                  onChange={(e) =>
+                    setDraft((prev) => ({ ...prev, weightKg: e.target.value }))
+                  }
+                  className={`w-full rounded-lg border bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-main)] outline-none focus:border-[var(--accent-orange)] ${
+                    !draft.weightKg
+                      ? "border-[var(--amber)]"
+                      : "border-[var(--border)]"
+                  }`}
+                />
+              </label>
+
+              <label className="block space-y-1 text-[11px] font-bold text-[var(--text-muted)]">
+                <span>{t("urlAnalyzer.fieldFuelKmL")}</span>
+                <input
+                  type="number"
+                  min={5}
+                  max={120}
+                  step="0.1"
+                  value={draft.fuelEfficiencyKmL}
+                  onChange={(e) =>
+                    setDraft((prev) => ({
+                      ...prev,
+                      fuelEfficiencyKmL: e.target.value,
+                    }))
+                  }
+                  className={`w-full rounded-lg border bg-[var(--bg-card-elevated)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-main)] outline-none focus:border-[var(--accent-orange)] ${
+                    !draft.fuelEfficiencyKmL
+                      ? "border-[var(--amber)]"
+                      : "border-[var(--border)]"
+                  }`}
+                />
+              </label>
+            </div>
+          </div>
+
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => handleAdd(true)}
-              className="rounded-xl bg-[var(--accent-orange)] px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-[var(--accent-orange-hover)]"
+              disabled={saving}
+              onClick={() => handleSave(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-orange)] px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-[var(--accent-orange-hover)] disabled:opacity-60"
             >
-              {t("urlAnalyzer.addAndCompare")}
+              {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              <span>
+                {saving ? t("urlAnalyzer.saving") : t("urlAnalyzer.addAndCompare")}
+              </span>
             </button>
             <button
               type="button"
-              onClick={() => handleAdd(false)}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-bold text-[var(--text-main)] transition hover:bg-[var(--bg-card-elevated)]"
+              disabled={saving}
+              onClick={() => handleSave(false)}
+              className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-bold text-[var(--text-main)] transition hover:bg-[var(--bg-card-elevated)] disabled:opacity-60"
             >
               {t("urlAnalyzer.addOnly")}
             </button>
             <button
               type="button"
+              disabled={saving}
               onClick={() => setResult(null)}
               className="rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)]"
             >

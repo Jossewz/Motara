@@ -63,7 +63,6 @@ export function ComparaBikeApp({
   const [catalogByCountry, setCatalogByCountry] = useState<CatalogMotorcycle[]>(
     initialItems
   );
-  const [customUrlBikes, setCustomUrlBikes] = useState<CatalogMotorcycle[]>([]);
   const [loadingCountry, setLoadingCountry] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -201,14 +200,7 @@ export function ComparaBikeApp({
   const countryProfile = getCountryProfile(profile.country);
 
   const enrichedCatalog: EnrichedMotorcycle[] = useMemo(() => {
-    const merged = [
-      ...customUrlBikes.filter(
-        (b) => b.listing.countryCode === profile.country
-      ),
-      ...catalogByCountry,
-    ];
-
-    return merged.map((moto) => {
+    return catalogByCountry.map((moto) => {
       const ergonomics = evaluateErgonomics({
         heightCm: profile.heightCm,
         inseamMm: profile.inseamMm,
@@ -246,7 +238,7 @@ export function ComparaBikeApp({
         recommendation,
       };
     });
-  }, [catalogByCountry, customUrlBikes, profile, countryProfile]);
+  }, [catalogByCountry, profile, countryProfile]);
 
   const hasTaxExemptBikes = useMemo(
     () => enrichedCatalog.some((m) => m.costs.annualTaxExempt),
@@ -335,11 +327,26 @@ export function ComparaBikeApp({
     });
   }
 
-  function handleIntegrateUrlBike(bike: CatalogMotorcycle, alsoCompare: boolean) {
-    setCustomUrlBikes((prev) => [bike, ...prev]);
+  function handleIntegrateUrlBike(
+    savedBike: CatalogMotorcycle,
+    alsoCompare: boolean
+  ) {
+    setCatalogByCountry((prev) => {
+      const exists = prev.some(
+        (m) => m.id === savedBike.id || m.slug === savedBike.slug
+      );
+      if (exists) {
+        return prev.map((m) =>
+          m.id === savedBike.id || m.slug === savedBike.slug ? savedBike : m
+        );
+      }
+      return [savedBike, ...prev];
+    });
     if (alsoCompare) {
       setComparedIds((prev) =>
-        prev.length < 4 && !prev.includes(bike.id) ? [...prev, bike.id] : prev
+        prev.length < 4 && !prev.includes(savedBike.id)
+          ? [...prev, savedBike.id]
+          : prev
       );
     }
   }
