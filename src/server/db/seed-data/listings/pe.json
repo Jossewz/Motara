@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "suzuki-gn-125",
+    "basePrice": 8090,
+    "currency": "PEN",
+    "officialUrl": "https://www.suzukimotos.pe/gn-125/"
+  },
+  {
+    "slug": "suzuki-gixxer-150-abs",
+    "basePrice": 10990,
+    "currency": "PEN",
+    "officialUrl": "https://www.suzukimotos.pe/gixxer-150/"
+  },
+  {
+    "slug": "honda-navi-110",
+    "basePrice": 5423,
+    "currency": "PEN",
+    "officialUrl": "https://motos.honda.com.pe/producto-navi"
+  },
+  {
+    "slug": "honda-cbf-125",
+    "basePrice": 6294,
+    "currency": "PEN",
+    "officialUrl": "https://motos.honda.com.pe/producto-cb125f-twister"
+  },
+  {
+    "slug": "honda-xr-150l",
+    "basePrice": 8990,
+    "currency": "PEN",
+    "officialUrl": "https://motos.honda.com.pe/producto-xr150l"
+  },
+  {
+    "slug": "yamaha-sbr-125",
+    "basePrice": 7490,
+    "currency": "PEN",
+    "officialUrl": "https://www.yamaha-motor.com.pe/"
+  },
+  {
+    "slug": "yamaha-xtz-125",
+    "basePrice": 2699,
+    "currency": "USD",
+    "officialUrl": "https://www.yamaha-motor.com.pe/"
+  },
+  {
+    "slug": "tvs-raider-125",
+    "basePrice": 6799,
+    "currency": "PEN",
+    "officialUrl": "https://www.tvsmotor.com/"
+  },
+  {
+    "slug": "hero-hunk-125r",
+    "basePrice": 1942,
+    "currency": "USD",
+    "officialUrl": "https://heromotos.com.pe/"
+  },
+  {
+    "slug": "hero-hunk-160r",
+    "basePrice": 2899,
+    "currency": "USD",
+    "officialUrl": "https://heromotos.com.pe/"
+  },
+  {
+    "slug": "bajaj-boxer-150x",
+    "basePrice": 5590,
+    "currency": "PEN",
+    "officialUrl": "https://www.bajajauto.com/en-pe"
+  }
+]

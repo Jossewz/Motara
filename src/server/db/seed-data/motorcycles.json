@@ -854,5 +854,35 @@
       "Sin frenos ABS ni inyección electrónica.",
       "Vibraciones notorias en carretera por encima de 80 km/h."
     ]
+  },
+  {
+    "slug": "bajaj-boxer-150x",
+    "brand": "Bajaj",
+    "model": "Boxer 150X",
+    "category": "street",
+    "categoryLabel": "Trabajo / Urbana",
+    "displacementCc": 144.8,
+    "seatHeightMm": 808,
+    "weightKg": 125,
+    "powerHp": 12.0,
+    "torqueNm": 12.26,
+    "brakes": "Tambor Delantero y Trasero (opción disco)",
+    "hasAbs": false,
+    "hasCbs": false,
+    "fuelSupply": "Carburador",
+    "cooling": "Aire",
+    "tankCapacityLiters": 11.0,
+    "fuelEfficiencyKmL": 40.0,
+    "pros": [
+      "Motor de 144.8 cc con buen torque en bajas (12.26 Nm) para cargar peso o subir pendientes.",
+      "Suspensión trasera SNS y guardabarros alto pensados para calles irregulares y trabajo exigente.",
+      "Consumo muy bajo junto a un tanque de 11 litros para jornadas largas.",
+      "Mecánica sencilla, robusta y económica de mantener."
+    ],
+    "cons": [
+      "Frenos de tambor mecánicos en configuración estándar sin ABS.",
+      "Asiento a 808 mm algo más alto frente a modelos utilitarios de 100-125 cc.",
+      "Diseño puramente funcional sin instrumentación digital."
+    ]
   }
 ]
