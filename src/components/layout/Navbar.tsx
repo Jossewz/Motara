@@ -35,9 +35,23 @@ export function Navbar({
   const activeProfile = getCountryProfile(country);
 
   useEffect(() => {
-    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    setTheme(current);
-  }, []);
+    document.documentElement.lang = locale;
+    try {
+      const saved = localStorage.getItem("comparabike-theme");
+      const resolved =
+        saved === "dark" || saved === "light"
+          ? saved
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      document.documentElement.dataset.theme = resolved;
+      setTheme(resolved);
+    } catch {
+      const current =
+        document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      setTheme(current);
+    }
+  }, [locale]);
 
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
