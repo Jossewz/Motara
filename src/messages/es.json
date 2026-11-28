@@ -3,28 +3,207 @@
     "name": "ComparaBike",
     "tagline": "Comparador inteligente de motos por país, moneda, estatura y necesidad"
   },
-  "onboarding": {
-    "title": "Encuentra o analiza cualquier moto según tu estatura y país",
-    "subtitle": "Elige tu país y moneda, ajusta tu altura y uso principal, o pega el link de cualquier ficha técnica que no veas en el catálogo.",
-    "step1": "1. Configura tu país, estatura y uso",
-    "step2": "2. Filtra por presupuesto real puesto en calle",
-    "step3": "3. ¿No está tu moto? Pega el link y la analizamos al instante"
+  "nav": {
+    "countryLabel": "País",
+    "languageLabel": "Idioma",
+    "toggleDark": "Cambiar a modo oscuro",
+    "toggleLight": "Cambiar a modo claro",
+    "helpButton": "Cómo funciona",
+    "compareButton": "Comparar",
+    "loginSoon": "Cuenta (pronto)"
+  },
+  "welcome": {
+    "badge": "Bienvenido a ComparaBike v2",
+    "title": "Encuentra la moto ideal para tu estatura y presupuesto real",
+    "subtitle": "Calculamos al instante el precio total puesto en calle según tu país, evaluamos cómo apoyas los pies y te dejamos analizar cualquier link.",
+    "step1Title": "1. Tu país, estatura y uso",
+    "step1Desc": "Cambia de país desde la bandera superior y ajusta tu estatura, uso principal y presupuesto en moneda local.",
+    "step2Title": "2. Costos reales en calle",
+    "step2Desc": "Sumamos matrícula, seguro obligatorio e impuestos estimados al precio base del concesionario.",
+    "step3Title": "3. Pega cualquier link",
+    "step3Desc": "¿No ves tu moto? Pega la URL de la página oficial o ficha técnica y la integramos con conversión automática a tu moneda.",
+    "cta": "Entendido, empezar a explorar"
+  },
+  "profile": {
+    "title": "Tu perfil de piloto",
+    "toggleExpand": "Ajustar perfil",
+    "toggleCollapse": "Ocultar perfil",
+    "heightLabel": "Estatura",
+    "inseamAuto": "Entrepierna est.",
+    "inseamExactToggle": "Entrepierna exacta",
+    "inseamAutoReset": "Usar estimada",
+    "useLabel": "Uso principal",
+    "expLabel": "Experiencia",
+    "budgetLabel": "Presupuesto máx.",
+    "budgetNoLimit": "Sin límite",
+    "budgetEconomic": "Económicas",
+    "budgetMid": "Intermedias",
+    "monthlyKmLabel": "Recorrido mensual",
+    "reset": "Restablecer"
+  },
+  "uses": {
+    "city": "Ciudad",
+    "work": "Trabajo",
+    "highway": "Carretera",
+    "adventure": "Aventura",
+    "first_bike": "Primera moto"
+  },
+  "experience": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado"
   },
   "urlAnalyzer": {
-    "placeholder": "Pega aquí el link de una moto (ej. concesionario oficial o ficha técnica)...",
-    "button": "Analizar link"
+    "badge": "Analizador con IA",
+    "title": "¿No encuentras tu moto? Pega el link de su ficha técnica",
+    "subtitle": "Extraemos especificaciones, convertimos el precio a tu moneda local y calculamos compatibilidad para tu estatura.",
+    "placeholder": "https://ejemplo.com/motos/ficha-tecnica...",
+    "button": "Analizar link",
+    "analyzing": "Analizando página...",
+    "providerGemini": "Gemini Flash",
+    "providerGroq": "Groq",
+    "providerCached": "Desde caché",
+    "sourcePrice": "Precio origen",
+    "convertedPrice": "Equivalente local",
+    "noPriceDetected": "No se detectó precio en la página",
+    "missingWarning": "La página no especificó estos datos:",
+    "addAndCompare": "Integrar al catálogo y comparar",
+    "addOnly": "Agregar al catálogo",
+    "close": "Cerrar",
+    "noAiKeyNotice": "El analizador está conectado en local, pero falta configurar GEMINI_API_KEY o GROQ_API_KEY en tu archivo .env."
+  },
+  "filters": {
+    "searchPlaceholder": "Buscar marca, modelo o categoría...",
+    "sortLabel": "Ordenar",
+    "sortMatch": "Mejor Match % para ti",
+    "sortErgonomics": "Más cómoda para tu estatura",
+    "sortPriceAsc": "Precio en calle (menor a mayor)",
+    "sortFuelDesc": "Más ahorradora primero",
+    "sortSeatAsc": "Asiento más bajo primero",
+    "sortCcAsc": "Cilindraje (menor a mayor)",
+    "gridView": "Vista tarjetas",
+    "tableView": "Vista tabla",
+    "all": "Todas",
+    "flatFoot": "Pies planos para ti",
+    "comfortable": "Cómodas para ti",
+    "inBudget": "En tu presupuesto",
+    "absCbs": "Con ABS / CBS",
+    "fuelSaver": "Súper ahorro",
+    "taxExempt": "Sin impuesto anual"
+  },
+  "catalog": {
+    "resultsCount": "{count} motos disponibles",
+    "urlAddedBadge": "Agregada por URL",
+    "matchLabel": "Match",
+    "seatLabel": "Asiento",
+    "seatUnknown": "Sin dato",
+    "onRoadLabel": "Total en calle",
+    "basePriceLabel": "Precio base",
+    "extrasLabel": "Trámites y seguro",
+    "consumptionLabel": "Rendimiento",
+    "monthlyFuelLabel": "Gasolina mes ({km} km)",
+    "tankRange": "Autonomía ~{km} km",
+    "brakesLabel": "Frenos",
+    "detailsBtn": "Ver ficha",
+    "compareBtn": "+ Comparar",
+    "comparedBtn": "✓ En comparador",
+    "compareFullBtn": "Máx. 4 motos",
+    "tableModel": "Modelo / Marca",
+    "tableMatch": "Match",
+    "tableOnRoad": "Total en calle",
+    "tableBase": "Base",
+    "tableSeat": "Asiento",
+    "tableErgo": "Apoyo",
+    "tableFuel": "Consumo",
+    "tableBrakes": "Frenos",
+    "tableCc": "Motor",
+    "tableAction": "Acciones",
+    "emptyCountryTitle": "Catálogo inicial para {country} en preparación",
+    "emptyCountryDesc": "Aún no hemos cargado las motos verificadas para {country} (Etapa 2). Mientras tanto puedes cambiar al catálogo de Colombia o pegar un link de {country} arriba.",
+    "emptyCountrySwitchCo": "Ver catálogo de Colombia",
+    "emptyFilterTitle": "No encontramos motos con esos filtros",
+    "emptyFilterDesc": "Prueba limpiar la búsqueda o ampliar tu presupuesto.",
+    "clearFilters": "Limpiar filtros",
+    "tiers": {
+      "flat_foot": {
+        "verdict": "Apoyo total",
+        "posture": "Ambos pies apoyados con firmeza en el suelo.",
+        "tip": "Muy fácil de controlar al detenerte en tráfico o pendientes."
+      },
+      "ball_of_foot": {
+        "verdict": "Muy cómoda",
+        "posture": "Apoyo firme en metatarsos o un pie plano ladeando suavemente.",
+        "tip": "Equilibrio muy cómodo para uso diario urbano."
+      },
+      "tiptoe": {
+        "verdict": "Requiere técnica",
+        "posture": "Alcance en puntas de pie o técnica de un pie abajo.",
+        "tip": "Ayuda usar calzado con buena suela y anticipar paradas en desnivel."
+      },
+      "challenging": {
+        "verdict": "Alta / Exigente",
+        "posture": "Solo alcanzas con una punta de pie.",
+        "tip": "Ten precaución en superficies irregulares o considera ajustar precarga/bieletas."
+      },
+      "unknown": {
+        "verdict": "Altura sin dato",
+        "posture": "La ficha no especificó altura al asiento.",
+        "tip": "Verifica la altura del sillín en el concesionario antes de comprar."
+      }
+    },
+    "highlights": {
+      "ergo_flat_foot": "Pies planos",
+      "ergo_comfortable": "Buen alcance",
+      "safety_abs": "Freno ABS",
+      "fuel_saver": "Muy ahorradora",
+      "highway_power": "Buena fuerza en ruta",
+      "lightweight_beginner": "Ligera y dócil",
+      "within_budget": "Dentro del presupuesto"
+    }
+  },
+  "detail": {
+    "close": "Cerrar",
+    "papersTitle": "Desglose de costos puestos en calle ({country})",
+    "ergoTitle": "Evaluación ergonómica dinámica",
+    "seatHeight": "Altura asiento",
+    "yourInseam": "Tu entrepierna",
+    "weight": "Peso",
+    "whyTitle": "¿Por qué te conviene? (Match {percent}%)",
+    "scoreErgo": "Ergonomía",
+    "scoreUse": "Ajuste a tu uso",
+    "scoreBudget": "Presupuesto",
+    "prosTitle": "Ventajas destacadas",
+    "consTitle": "Aspectos a considerar",
+    "fuelTitle": "Consumo y autonomía estimada",
+    "officialLink": "Ver página oficial / fuente"
+  },
+  "compare": {
+    "dockCount": "{count}/4 motos seleccionadas",
+    "dockClear": "Limpiar",
+    "dockOpen": "Comparar ahora",
+    "modalTitle": "Comparativa cara a cara",
+    "modalSubtitle": "Resaltamos el mejor valor por cada fila según tu perfil activo.",
+    "mobileSwipeHint": "Desliza horizontalmente para ver todas las motos →",
+    "emptyTitle": "Tu bandeja comparativa está vacía",
+    "emptyDesc": "Selecciona hasta 4 motos del catálogo con el botón \"+ Comparar\" para analizarlas lado a lado.",
+    "remove": "Quitar",
+    "feature": "Característica",
+    "rowMatch": "Match para ti",
+    "rowOnRoad": "Total en calle",
+    "rowBase": "Precio base",
+    "rowExtras": "Trámites / Seguro",
+    "rowSeat": "Altura asiento",
+    "rowErgo": "Apoyo para ti",
+    "rowFuel": "Consumo",
+    "rowMonthlyFuel": "Gasolina / mes",
+    "rowBrakes": "Frenos",
+    "rowEngine": "Motor / Potencia",
+    "rowWeight": "Peso"
   },
   "countries": {
     "CO": "Colombia",
     "MX": "México",
     "PE": "Perú",
     "CL": "Chile"
-  },
-  "uses": {
-    "city": "Ciudad diaria",
-    "work": "Trabajo / Mensajería",
-    "highway": "Carretera / Viajes",
-    "adventure": "Mixto / Aventura",
-    "first_bike": "Primera moto"
   }
 }

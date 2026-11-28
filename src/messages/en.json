@@ -3,28 +3,207 @@
     "name": "ComparaBike",
     "tagline": "Smart motorcycle comparator by country, currency, rider height, and riding needs"
   },
-  "onboarding": {
-    "title": "Find or analyze any motorcycle for your height and country",
-    "subtitle": "Pick your country and currency, set your height and riding goal, or paste any motorcycle spec page URL to convert and evaluate it instantly.",
-    "step1": "1. Set your country, height & riding need",
-    "step2": "2. Filter by real on-road local price",
-    "step3": "3. Missing a bike? Paste its URL and we extract it live"
+  "nav": {
+    "countryLabel": "Country",
+    "languageLabel": "Language",
+    "toggleDark": "Switch to dark mode",
+    "toggleLight": "Switch to light mode",
+    "helpButton": "How it works",
+    "compareButton": "Compare",
+    "loginSoon": "Account (soon)"
+  },
+  "welcome": {
+    "badge": "Welcome to ComparaBike v2",
+    "title": "Find the right motorcycle for your height and real budget",
+    "subtitle": "We estimate total on-road costs for your country, evaluate foot reach for your height, and let you analyze any bike link.",
+    "step1Title": "1. Your country, height & need",
+    "step1Desc": "Switch countries from the top flag selector and set your height, riding goal, and local budget.",
+    "step2Title": "2. Real on-road costs",
+    "step2Desc": "We add registration, mandatory insurance, and estimated taxes to the dealer base price.",
+    "step3Title": "3. Paste any bike link",
+    "step3Desc": "Can't find your model? Paste its spec page URL and we extract and convert it to your local currency.",
+    "cta": "Got it, start exploring"
+  },
+  "profile": {
+    "title": "Your rider profile",
+    "toggleExpand": "Adjust profile",
+    "toggleCollapse": "Hide profile",
+    "heightLabel": "Height",
+    "inseamAuto": "Est. inseam",
+    "inseamExactToggle": "Exact inseam",
+    "inseamAutoReset": "Use estimate",
+    "useLabel": "Main use",
+    "expLabel": "Experience",
+    "budgetLabel": "Max budget",
+    "budgetNoLimit": "No limit",
+    "budgetEconomic": "Budget",
+    "budgetMid": "Mid-range",
+    "monthlyKmLabel": "Monthly riding",
+    "reset": "Reset"
+  },
+  "uses": {
+    "city": "City",
+    "work": "Work",
+    "highway": "Highway",
+    "adventure": "Adventure",
+    "first_bike": "First bike"
+  },
+  "experience": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   },
   "urlAnalyzer": {
-    "placeholder": "Paste a motorcycle URL here (official dealer or spec sheet)...",
-    "button": "Analyze URL"
+    "badge": "AI Link Analyzer",
+    "title": "Missing a motorcycle? Paste its spec sheet link",
+    "subtitle": "We extract specs, convert the price to your local currency, and score fit for your height.",
+    "placeholder": "https://example.com/motorcycles/spec-sheet...",
+    "button": "Analyze link",
+    "analyzing": "Analyzing page...",
+    "providerGemini": "Gemini Flash",
+    "providerGroq": "Groq",
+    "providerCached": "Cached",
+    "sourcePrice": "Source price",
+    "convertedPrice": "Local equivalent",
+    "noPriceDetected": "No price found on page",
+    "missingWarning": "Missing details on source page:",
+    "addAndCompare": "Add to catalog & compare",
+    "addOnly": "Add to catalog",
+    "close": "Close",
+    "noAiKeyNotice": "The analyzer endpoint is wired locally, but GEMINI_API_KEY or GROQ_API_KEY is missing in your .env file."
+  },
+  "filters": {
+    "searchPlaceholder": "Search brand, model, or category...",
+    "sortLabel": "Sort",
+    "sortMatch": "Best Match % for you",
+    "sortErgonomics": "Most comfortable for your height",
+    "sortPriceAsc": "On-road price (low to high)",
+    "sortFuelDesc": "Best fuel economy first",
+    "sortSeatAsc": "Lowest seat height first",
+    "sortCcAsc": "Displacement (low to high)",
+    "gridView": "Grid view",
+    "tableView": "Table view",
+    "all": "All",
+    "flatFoot": "Flat-foot fit",
+    "comfortable": "Comfortable reach",
+    "inBudget": "Within budget",
+    "absCbs": "ABS / CBS brakes",
+    "fuelSaver": "Fuel saver",
+    "taxExempt": "No annual tax"
+  },
+  "catalog": {
+    "resultsCount": "{count} motorcycles available",
+    "urlAddedBadge": "Added via URL",
+    "matchLabel": "Match",
+    "seatLabel": "Seat",
+    "seatUnknown": "N/A",
+    "onRoadLabel": "On-road total",
+    "basePriceLabel": "Base price",
+    "extrasLabel": "Fees & insurance",
+    "consumptionLabel": "Efficiency",
+    "monthlyFuelLabel": "Monthly fuel ({km} km)",
+    "tankRange": "Range ~{km} km",
+    "brakesLabel": "Brakes",
+    "detailsBtn": "View specs",
+    "compareBtn": "+ Compare",
+    "comparedBtn": "✓ Selected",
+    "compareFullBtn": "Max 4 bikes",
+    "tableModel": "Model / Brand",
+    "tableMatch": "Match",
+    "tableOnRoad": "On-road",
+    "tableBase": "Base",
+    "tableSeat": "Seat",
+    "tableErgo": "Reach",
+    "tableFuel": "Economy",
+    "tableBrakes": "Brakes",
+    "tableCc": "Engine",
+    "tableAction": "Actions",
+    "emptyCountryTitle": "Initial catalog for {country} is coming soon",
+    "emptyCountryDesc": "We haven't added verified listings for {country} yet (Stage 2). You can switch to Colombia or paste a {country} bike link above.",
+    "emptyCountrySwitchCo": "View Colombia catalog",
+    "emptyFilterTitle": "No motorcycles match your filters",
+    "emptyFilterDesc": "Try clearing your search or raising your max budget.",
+    "clearFilters": "Clear filters",
+    "tiers": {
+      "flat_foot": {
+        "verdict": "Flat-foot fit",
+        "posture": "Both feet planted firmly on the ground.",
+        "tip": "Great control in heavy traffic and sloped stops."
+      },
+      "ball_of_foot": {
+        "verdict": "Very comfortable",
+        "posture": "Solid ball-of-foot reach or easy one-foot flat lean.",
+        "tip": "Balanced and confidence-inspiring for daily riding."
+      },
+      "tiptoe": {
+        "verdict": "Needs technique",
+        "posture": "Tiptoe reach or one-foot-down stopping technique.",
+        "tip": "Thick-soled riding boots and careful stop planning help."
+      },
+      "challenging": {
+        "verdict": "Tall / Demanding",
+        "posture": "Only one tiptoe reaches at full stop.",
+        "tip": "Be cautious on uneven pavement or consider lowering links."
+      },
+      "unknown": {
+        "verdict": "Seat height unknown",
+        "posture": "The source page did not list seat height.",
+        "tip": "Check seat height in person at a dealership."
+      }
+    },
+    "highlights": {
+      "ergo_flat_foot": "Flat-foot reach",
+      "ergo_comfortable": "Good reach",
+      "safety_abs": "ABS brakes",
+      "fuel_saver": "Fuel saver",
+      "highway_power": "Highway power",
+      "lightweight_beginner": "Light & beginner friendly",
+      "within_budget": "Within budget"
+    }
+  },
+  "detail": {
+    "close": "Close",
+    "papersTitle": "Estimated on-road cost breakdown ({country})",
+    "ergoTitle": "Dynamic ergonomics check",
+    "seatHeight": "Seat height",
+    "yourInseam": "Your inseam",
+    "weight": "Weight",
+    "whyTitle": "Why does it fit you? (Match {percent}%)",
+    "scoreErgo": "Ergonomics",
+    "scoreUse": "Use-case fit",
+    "scoreBudget": "Budget",
+    "prosTitle": "Key strengths",
+    "consTitle": "Things to consider",
+    "fuelTitle": "Fuel consumption & estimated range",
+    "officialLink": "Open official page / source"
+  },
+  "compare": {
+    "dockCount": "{count}/4 bikes selected",
+    "dockClear": "Clear",
+    "dockOpen": "Compare now",
+    "modalTitle": "Side-by-side comparison",
+    "modalSubtitle": "Best value per row is highlighted based on your active profile.",
+    "mobileSwipeHint": "Swipe horizontally to view all bikes →",
+    "emptyTitle": "Your comparison tray is empty",
+    "emptyDesc": "Pick up to 4 motorcycles from the catalog using \"+ Compare\" to inspect them side by side.",
+    "remove": "Remove",
+    "feature": "Feature",
+    "rowMatch": "Your Match",
+    "rowOnRoad": "On-road total",
+    "rowBase": "Base price",
+    "rowExtras": "Fees / Insurance",
+    "rowSeat": "Seat height",
+    "rowErgo": "Foot reach",
+    "rowFuel": "Economy",
+    "rowMonthlyFuel": "Monthly fuel",
+    "rowBrakes": "Brakes",
+    "rowEngine": "Engine / Power",
+    "rowWeight": "Weight"
   },
   "countries": {
     "CO": "Colombia",
     "MX": "Mexico",
     "PE": "Peru",
     "CL": "Chile"
-  },
-  "uses": {
-    "city": "Daily city",
-    "work": "Work / Delivery",
-    "highway": "Highway / Touring",
-    "adventure": "Dual / Adventure",
-    "first_bike": "First bike"
   }
 }
