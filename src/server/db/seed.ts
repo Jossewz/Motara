@@ -1,55 +1,29 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { BikeCategory } from "../../core/schemas/motorcycle";
+import { z } from "zod";
+import {
+  CountryCodeSchema,
+  CurrencyCodeSchema,
+  MotorcycleSpecsSchema,
+} from "../../core/schemas/motorcycle";
+import { FALLBACK_USD_RATES } from "../../core/currency/converter";
 import { getDb } from "./index";
 import { countryListings, exchangeRates, motorcycles } from "./schema";
-import { FALLBACK_USD_RATES } from "../../core/currency/converter";
 
-interface LegacyMoto {
-  id: string;
-  marca: string;
-  modelo: string;
-  categoria: string;
-  cilindraje: number;
-  precio_base: number;
-  altura_asiento_mm?: number;
-  peso_kg?: number;
-  potencia_hp?: number;
-  torque_nm?: number;
-  frenos: string;
-  alimentacion?: string;
-  refrigeracion?: string;
-  capacidad_tanque_gal?: number;
-  consumo_km_gal?: number;
-  imagen?: string;
-  url_oficial?: string;
-  ventajas?: string[];
-  desventajas?: string[];
-}
-
-const LITERS_PER_GALLON = 3.78541;
-
-function inferCategory(raw: string): BikeCategory {
-  const lower = raw.toLowerCase();
-  if (lower.includes("scooter")) return "scooter";
-  if (lower.includes("enduro") || lower.includes("doble") || lower.includes("trail")) return "enduro_dual";
-  if (lower.includes("clásica") || lower.includes("retro")) return "classic_retro";
-  if (lower.includes("deportiva") || lower.includes("naked") || lower.includes("tech sport")) return "sport_naked";
-  if (lower.includes("cruiser")) return "cruiser";
-  if (lower.includes("touring")) return "touring";
-  return "street";
-}
-
-function normalizeImagePath(raw?: string): string | null {
-  if (!raw) return null;
-  const filename = path.basename(raw);
-  return `/images/motos/${filename}`;
-}
+const SeedListingSchema = z.object({
+  slug: z.string().min(1),
+  basePrice: z.number().int().positive(),
+  currency: CurrencyCodeSchema,
+  officialUrl: z.string().url(),
+});
 
 async function seed() {
-  const legacyPath = path.resolve(process.cwd(), "legacy", "motos_data.json");
-  const rawJson = fs.readFileSync(legacyPath, "utf-8");
-  const legacyMotos: LegacyMoto[] = JSON.parse(rawJson);
+  const seedDir = path.resolve(process.cwd(), "src", "server", "db", "seed-data");
+  const motorcyclesPath = path.join(seedDir, "motorcycles.json");
+  const listingsDir = path.join(seedDir, "listings");
+
+  const rawMotorcycles = JSON.parse(fs.readFileSync(motorcyclesPath, "utf-8"));
+  const validatedMotorcycles = z.array(MotorcycleSpecsSchema).parse(rawMotorcycles);
 
   const db = getDb();
 
@@ -62,78 +36,114 @@ async function seed() {
     })
     .onConflictDoNothing();
 
-  for (const item of legacyMotos) {
-    const brakesLower = item.frenos.toLowerCase();
-    const tankLiters = item.capacidad_tanque_gal
-      ? Number((item.capacidad_tanque_gal * LITERS_PER_GALLON).toFixed(2))
-      : null;
-    const kmPerLiter = item.consumo_km_gal
-      ? Number((item.consumo_km_gal / LITERS_PER_GALLON).toFixed(2))
-      : null;
+  const idBySlug = new Map<string, number>();
 
-    const [inserted] = await db
+  for (const item of validatedMotorcycles) {
+    const [upserted] = await db
       .insert(motorcycles)
       .values({
-        slug: item.id,
-        brand: item.marca,
-        model: item.modelo,
-        category: inferCategory(item.categoria),
-        categoryLabel: item.categoria,
-        displacementCc: item.cilindraje,
-        seatHeightMm: item.altura_asiento_mm ?? null,
-        weightKg: item.peso_kg ?? null,
-        powerHp: item.potencia_hp ?? null,
-        torqueNm: item.torque_nm ?? null,
-        brakes: item.frenos,
-        hasAbs: brakesLower.includes("abs"),
-        hasCbs: brakesLower.includes("cbs") || brakesLower.includes("sbt"),
-        fuelSupply: item.alimentacion ?? null,
-        cooling: item.refrigeracion ?? null,
-        tankCapacityLiters: tankLiters,
-        fuelEfficiencyKmL: kmPerLiter,
-        imageUrl: normalizeImagePath(item.imagen),
-        pros: item.ventajas ?? [],
-        cons: item.desventajas ?? [],
+        slug: item.slug,
+        brand: item.brand,
+        model: item.model,
+        category: item.category,
+        categoryLabel: item.categoryLabel,
+        displacementCc: item.displacementCc,
+        seatHeightMm: item.seatHeightMm,
+        weightKg: item.weightKg,
+        powerHp: item.powerHp,
+        torqueNm: item.torqueNm,
+        brakes: item.brakes,
+        hasAbs: item.hasAbs,
+        hasCbs: item.hasCbs,
+        fuelSupply: item.fuelSupply ?? null,
+        cooling: item.cooling ?? null,
+        tankCapacityLiters: item.tankCapacityLiters,
+        fuelEfficiencyKmL: item.fuelEfficiencyKmL,
+        imageUrl: item.imageUrl ?? null,
+        pros: item.pros,
+        cons: item.cons,
         sourceType: "curated",
       })
       .onConflictDoUpdate({
         target: motorcycles.slug,
         set: {
-          brand: item.marca,
-          model: item.modelo,
-          displacementCc: item.cilindraje,
-          seatHeightMm: item.altura_asiento_mm ?? null,
-          weightKg: item.peso_kg ?? null,
-          powerHp: item.potencia_hp ?? null,
-          torqueNm: item.torque_nm ?? null,
-          brakes: item.frenos,
-          imageUrl: normalizeImagePath(item.imagen),
+          brand: item.brand,
+          model: item.model,
+          category: item.category,
+          categoryLabel: item.categoryLabel,
+          displacementCc: item.displacementCc,
+          seatHeightMm: item.seatHeightMm,
+          weightKg: item.weightKg,
+          powerHp: item.powerHp,
+          torqueNm: item.torqueNm,
+          brakes: item.brakes,
+          hasAbs: item.hasAbs,
+          hasCbs: item.hasCbs,
+          fuelSupply: item.fuelSupply ?? null,
+          cooling: item.cooling ?? null,
+          tankCapacityLiters: item.tankCapacityLiters,
+          fuelEfficiencyKmL: item.fuelEfficiencyKmL,
+          imageUrl: item.imageUrl ?? null,
+          pros: item.pros,
+          cons: item.cons,
+          sourceType: "curated",
           updatedAt: new Date(),
         },
       })
       .returning({ id: motorcycles.id });
 
-    await db
-      .insert(countryListings)
-      .values({
-        motorcycleId: inserted.id,
-        countryCode: "CO",
-        basePrice: item.precio_base,
-        currency: "COP",
-        officialUrl: item.url_oficial ?? "",
-        isAvailable: true,
-      })
-      .onConflictDoUpdate({
-        target: [countryListings.motorcycleId, countryListings.countryCode],
-        set: {
-          basePrice: item.precio_base,
-          officialUrl: item.url_oficial ?? "",
-          lastVerifiedAt: new Date(),
-        },
-      });
+    idBySlug.set(item.slug, upserted.id);
   }
 
-  console.log(`Seed completado: ${legacyMotos.length} motocicletas migradas a PostgreSQL.`);
+  const listingFiles = fs
+    .readdirSync(listingsDir)
+    .filter((file) => file.endsWith(".json"))
+    .sort();
+
+  const listingCountsByCountry: Record<string, number> = {};
+
+  for (const file of listingFiles) {
+    const countryCode = CountryCodeSchema.parse(path.basename(file, ".json").toUpperCase());
+    const rawListings = JSON.parse(fs.readFileSync(path.join(listingsDir, file), "utf-8"));
+    const validatedListings = z.array(SeedListingSchema).parse(rawListings);
+
+    for (const listing of validatedListings) {
+      const motorcycleId = idBySlug.get(listing.slug);
+      if (!motorcycleId) {
+        throw new Error(
+          `El slug "${listing.slug}" en ${file} no existe en motorcycles.json.`
+        );
+      }
+
+      await db
+        .insert(countryListings)
+        .values({
+          motorcycleId,
+          countryCode,
+          basePrice: listing.basePrice,
+          currency: listing.currency,
+          officialUrl: listing.officialUrl,
+          isAvailable: true,
+        })
+        .onConflictDoUpdate({
+          target: [countryListings.motorcycleId, countryListings.countryCode],
+          set: {
+            basePrice: listing.basePrice,
+            currency: listing.currency,
+            officialUrl: listing.officialUrl,
+            isAvailable: true,
+            lastVerifiedAt: new Date(),
+          },
+        });
+    }
+
+    listingCountsByCountry[countryCode] = validatedListings.length;
+  }
+
+  console.log(`Seed completado: ${validatedMotorcycles.length} motocicletas.`);
+  for (const [code, count] of Object.entries(listingCountsByCountry)) {
+    console.log(`- ${code}: ${count} listados`);
+  }
   process.exit(0);
 }
 

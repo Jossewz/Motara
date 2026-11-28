@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getDb } from "@/server/db";
 import { countryListings, motorcycles } from "@/server/db/schema";
 import { getCountryProfile } from "@/core/countries/registry";
@@ -37,50 +37,52 @@ export async function GET(req: NextRequest) {
       listing: countryListings,
     })
     .from(motorcycles)
-    .leftJoin(countryListings, eq(countryListings.motorcycleId, motorcycles.id));
+    .innerJoin(
+      countryListings,
+      and(
+        eq(countryListings.motorcycleId, motorcycles.id),
+        eq(countryListings.countryCode, country)
+      )
+    );
 
-  const enriched = rows
-    .filter((row) => !row.listing || row.listing.countryCode === country)
-    .map(({ moto, listing }) => {
-      const ergonomics = evaluateErgonomics({
-        heightCm: Number.isFinite(heightCm) ? heightCm : 170,
-        seatHeightMm: moto.seatHeightMm,
-        weightKg: moto.weightKg,
-        category: moto.category as Parameters<typeof evaluateErgonomics>[0]["category"],
-        experienceLevel: experience,
-      });
-
-      const costs = listing
-        ? profile.calculateOnRoadCosts({
-            basePriceLocal: listing.basePrice,
-            displacementCc: moto.displacementCc,
-            fuelEfficiencyKmL: moto.fuelEfficiencyKmL ?? 32,
-            monthlyKm,
-          })
-        : null;
-
-      const recommendation = calculateRecommendationScore({
-        ergonomics,
-        ridingUse,
-        category: moto.category as Parameters<typeof calculateRecommendationScore>[0]["category"],
-        displacementCc: moto.displacementCc,
-        powerHp: moto.powerHp,
-        weightKg: moto.weightKg,
-        hasAbs: moto.hasAbs,
-        hasCbs: moto.hasCbs,
-        fuelEfficiencyKmL: moto.fuelEfficiencyKmL,
-        totalOnRoadLocal: costs?.totalOnRoad ?? null,
-        maxBudgetLocal,
-      });
-
-      return {
-        ...moto,
-        listing,
-        costs,
-        ergonomics,
-        recommendation,
-      };
+  const enriched = rows.map(({ moto, listing }) => {
+    const ergonomics = evaluateErgonomics({
+      heightCm: Number.isFinite(heightCm) ? heightCm : 170,
+      seatHeightMm: moto.seatHeightMm,
+      weightKg: moto.weightKg,
+      category: moto.category as Parameters<typeof evaluateErgonomics>[0]["category"],
+      experienceLevel: experience,
     });
+
+    const costs = profile.calculateOnRoadCosts({
+      basePriceLocal: listing.basePrice,
+      displacementCc: moto.displacementCc,
+      fuelEfficiencyKmL: moto.fuelEfficiencyKmL ?? 32,
+      monthlyKm,
+    });
+
+    const recommendation = calculateRecommendationScore({
+      ergonomics,
+      ridingUse,
+      category: moto.category as Parameters<typeof calculateRecommendationScore>[0]["category"],
+      displacementCc: moto.displacementCc,
+      powerHp: moto.powerHp,
+      weightKg: moto.weightKg,
+      hasAbs: moto.hasAbs,
+      hasCbs: moto.hasCbs,
+      fuelEfficiencyKmL: moto.fuelEfficiencyKmL,
+      totalOnRoadLocal: costs.totalOnRoad,
+      maxBudgetLocal,
+    });
+
+    return {
+      ...moto,
+      listing,
+      costs,
+      ergonomics,
+      recommendation,
+    };
+  });
 
   return NextResponse.json({
     country: profile.code,

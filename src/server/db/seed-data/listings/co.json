@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "suzuki-gn-125",
+    "basePrice": 7419000,
+    "currency": "COP",
+    "officialUrl": "https://www.suzuki.com.co/motocicletas/sport/gn-125-abs"
+  },
+  {
+    "slug": "suzuki-gn-160",
+    "basePrice": 10630000,
+    "currency": "COP",
+    "officialUrl": "https://www.suzuki.com.co/motocicletas/sport/gn-160"
+  },
+  {
+    "slug": "tvs-raider-125",
+    "basePrice": 7799999,
+    "currency": "COP",
+    "officialUrl": "https://www.auteco.com.co/moto-tvs-raider-125/p"
+  },
+  {
+    "slug": "akt-nkd-125",
+    "basePrice": 4490000,
+    "currency": "COP",
+    "officialUrl": "https://aktmotos.com/motos-akt/calle/nkd-125/"
+  },
+  {
+    "slug": "akt-cr4-125",
+    "basePrice": 6490000,
+    "currency": "COP",
+    "officialUrl": "https://aktmotos.com/motos-akt/calle/cr4-125/"
+  },
+  {
+    "slug": "akt-cr4-150",
+    "basePrice": 7290000,
+    "currency": "COP",
+    "officialUrl": "https://aktmotos.com/motos-akt/calle/cr4-150/"
+  },
+  {
+    "slug": "victory-mrx-125s",
+    "basePrice": 8290000,
+    "currency": "COP",
+    "officialUrl": "https://www.auteco.com.co/moto-victory-mrx-125-trakku/p"
+  },
+  {
+    "slug": "suzuki-ax4-abs",
+    "basePrice": 6350000,
+    "currency": "COP",
+    "officialUrl": "https://www.suzuki.com.co/motocicletas/sport/ax4-abs"
+  },
+  {
+    "slug": "suzuki-gixxer-150-abs",
+    "basePrice": 11390000,
+    "currency": "COP",
+    "officialUrl": "https://www.suzuki.com.co/motocicletas/sport/gixxer-fi-150-abs"
+  },
+  {
+    "slug": "honda-dream-neo-110",
+    "basePrice": 6100000,
+    "currency": "COP",
+    "officialUrl": "https://motos.honda.com.co/"
+  },
+  {
+    "slug": "honda-cbf-125",
+    "basePrice": 7100000,
+    "currency": "COP",
+    "officialUrl": "https://motos.honda.com.co/"
+  },
+  {
+    "slug": "honda-cb-100",
+    "basePrice": 5500000,
+    "currency": "COP",
+    "officialUrl": "https://motos.honda.com.co/motos-honda/trabajo/cb-100"
+  },
+  {
+    "slug": "bajaj-boxer-100",
+    "basePrice": 5699000,
+    "currency": "COP",
+    "officialUrl": "https://tienda.auteco.com.co/"
+  },
+  {
+    "slug": "bajaj-boxer-125",
+    "basePrice": 6399000,
+    "currency": "COP",
+    "officialUrl": "https://tienda.auteco.com.co/"
+  },
+  {
+    "slug": "hero-eco-100",
+    "basePrice": 4990000,
+    "currency": "COP",
+    "officialUrl": "https://heromotores.com.co/"
+  },
+  {
+    "slug": "hero-eco-deluxe",
+    "basePrice": 5390000,
+    "currency": "COP",
+    "officialUrl": "https://heromotores.com.co/"
+  },
+  {
+    "slug": "tvs-sport-100",
+    "basePrice": 5749999,
+    "currency": "COP",
+    "officialUrl": "https://www.auteco.com.co/moto-tvs-sport-100-els/p"
+  },
+  {
+    "slug": "tvs-sport-110",
+    "basePrice": 6199999,
+    "currency": "COP",
+    "officialUrl": "https://www.auteco.com.co/moto-tvs-sport-110-fi/p"
+  },
+  {
+    "slug": "hero-hunk-125r",
+    "basePrice": 7990000,
+    "currency": "COP",
+    "officialUrl": "https://heromotos.com.co/urbanas/hunk-125r/"
+  },
+  {
+    "slug": "hero-hunk-160r",
+    "basePrice": 9590000,
+    "currency": "COP",
+    "officialUrl": "https://heromotos.com.co/urbanas/hunk-160r/"
+  },
+  {
+    "slug": "yamaha-sbr-125",
+    "basePrice": 7800000,
+    "currency": "COP",
+    "officialUrl": "https://www.incolmotos-yamaha.com.co/"
+  }
+]
